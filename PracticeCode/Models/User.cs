@@ -17,4 +17,7 @@ public partial class User
     [StringLength(50)]
     public string Email { get; set; } = null!;
 
+    public bool? IsFemale { get; set; }
+
+    public DateTime? Birthday { get; set; }
 }

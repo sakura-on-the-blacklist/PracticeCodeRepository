@@ -29,7 +29,9 @@ namespace PracticeCode.Services
             {
                 UserId = Guid.NewGuid().ToString(),
                 Name = dto.Name,
-                Email = dto.Email
+                Email = dto.Email,
+                IsFemale = dto.IsFemale,
+                Birthday = dto.Birthday
             };
 
             _repository.Add(user);
@@ -49,5 +51,7 @@ namespace PracticeCode.Services
         }
 
         public bool DeleteUser(string userId) => _repository.DeleteUser(userId);
+
+        public Task<List<User>> GetFemale(CancellationToken ct = default) => _repository.GetFemale(ct);
     }
 }

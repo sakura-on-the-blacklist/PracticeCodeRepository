@@ -40,7 +40,7 @@ namespace PracticeCode.Repository
             return true;
         }
 
-//use bool if we need to know either the certain user to edit or delete exists or not
+        //use bool if we need to know either the certain user to edit or delete exists or not
         public bool DeleteUser(string userId)
         {
             var user = _context.Users.Find(userId);
@@ -50,5 +50,14 @@ namespace PracticeCode.Repository
             _context.SaveChanges();
             return true;
         }
+
+        public Task<List<User>> GetFemale(CancellationToken ct = default) => _context.Users.AsNoTracking()
+            .Where(u=>u.IsFemale == true)
+            .ToListAsync(ct);
+
+        //one line code
+            /*_context.Users.Where(u=>u.IsFemale == true);*/
+        
     }
+
 }

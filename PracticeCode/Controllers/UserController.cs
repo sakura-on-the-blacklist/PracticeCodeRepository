@@ -27,7 +27,7 @@ namespace PracticeCode.Controllers
         public IActionResult Create([FromBody] CreateUserDto dto)
         {
             var newId = _service.Create(dto);
-            return CreatedAtAction(nameof(GetById), new { userId = newId }, new { userId = newId, dto.Name, dto.Email });
+            return CreatedAtAction(nameof(GetById), new { userId = newId }, new { userId = newId, dto.Name, dto.Email, dto.IsFemale, dto.Birthday });
         }
 
         [HttpGet]
@@ -65,7 +65,14 @@ namespace PracticeCode.Controllers
             var ok = _service.DeleteUser(userId);
             if (!ok) return NotFound();
             return NoContent();
-            
+
+        }
+
+        [HttpGet("females")]
+        public async Task<IActionResult> GetFemales(CancellationToken ct)
+        {
+            var data = await _service.GetFemale(ct);
+            return Ok(data);
         }
     }
 }
