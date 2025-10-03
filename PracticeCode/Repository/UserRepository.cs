@@ -52,11 +52,22 @@ namespace PracticeCode.Repository
         }
 
         public Task<List<User>> GetFemale(CancellationToken ct = default) => _context.Users.AsNoTracking()
-            .Where(u=>u.IsFemale == true)
+            .Where(u => u.IsFemale == true)
             .ToListAsync(ct);
 
         //one line code
-            /*_context.Users.Where(u=>u.IsFemale == true);*/
+        /*_context.Users.Where(u=>u.IsFemale == true);*/
+
+        public Task<List<User>> SortByAge(bool oldestFirst, CancellationToken ct = default)
+        {
+            var q = _context.Users.AsNoTracking();
+
+            return oldestFirst ?
+            q.OrderBy(u => u.Birthday ?? DateTime.MaxValue).ToListAsync(ct) : q.OrderByDescending(u => u.Birthday ?? DateTime.MinValue).ToListAsync(ct);
+        }
+        //one line code
+        /*_context.Users.OrderBy(u=>u.Birthday ?? DateTime.MaxValue );
+        _context.Users.OrderByDescending(u=>u.Birthday ?? DateTime.MinValue);*/
         
     }
 

@@ -74,5 +74,14 @@ namespace PracticeCode.Controllers
             var data = await _service.GetFemale(ct);
             return Ok(data);
         }
-    }
+
+        [HttpGet("sorted-by-age")]
+
+        public async Task<IActionResult> SortByAge([FromQuery] string order = "oldest", CancellationToken ct = default)
+        {
+            bool oldestFirst = !string.Equals(order, "youngest", StringComparison.OrdinalIgnoreCase);
+            var data = await _service.SortByAge(oldestFirst, ct);
+            return Ok(data);
+        }
+            }
 }

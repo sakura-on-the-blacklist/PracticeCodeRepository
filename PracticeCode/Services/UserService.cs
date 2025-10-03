@@ -53,5 +53,7 @@ namespace PracticeCode.Services
         public bool DeleteUser(string userId) => _repository.DeleteUser(userId);
 
         public Task<List<User>> GetFemale(CancellationToken ct = default) => _repository.GetFemale(ct);
+        public Task<List<User>> SortByAge(bool oldestFirst, CancellationToken ct = default) =>
+        _repository.SortByAge(oldestFirst, ct);
     }
 }
