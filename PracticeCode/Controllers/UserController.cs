@@ -19,5 +19,12 @@ namespace PracticeCode.Controllers
             _service.Add();
             return Ok();
         }
+
+        [HttpGet]
+        public IActionResult GetUsers()
+        {
+            var data = _service.GetUsers();
+            return Ok(data);
+        }
     }
 }

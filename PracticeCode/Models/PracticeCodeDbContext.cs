@@ -4,13 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace PracticeCode.Models;
 
-public partial class PracticeCodeDbContext : DbContext
+public partial class PracticeCodeDBContext : DbContext
 {
-    public PracticeCodeDbContext()
+    public PracticeCodeDBContext()
     {
     }
 
-    public PracticeCodeDbContext(DbContextOptions<PracticeCodeDbContext> options)
+    public PracticeCodeDBContext(DbContextOptions<PracticeCodeDBContext> options)
         : base(options)
     {
     }
@@ -19,19 +19,10 @@ public partial class PracticeCodeDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Addr=localhost; database=PracticeCodeDB; Trusted_Connection=True;MultipleActiveResultSets=True; TrustServerCertificate=True");
+        => optionsBuilder.UseSqlServer("Server=localhost,1433;Database=PracticeCodeDB;User ID=sa;Password=AlliancePractice123;Encrypt=True;TrustServerCertificate=True;MultipleActiveResultSets=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<User>(entity =>
-        {
-            entity.Property(e => e.UserId)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.Email).HasMaxLength(50);
-            entity.Property(e => e.Name).HasMaxLength(50);
-        });
-
         OnModelCreatingPartial(modelBuilder);
     }
 

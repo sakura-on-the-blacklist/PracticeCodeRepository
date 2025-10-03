@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-builder.Services.AddDbContext<PracticeCodeDbContext>(options =>
+builder.Services.AddDbContext<PracticeCodeDBContext>(options =>
     options.UseSqlServer(connectionString));
 
 // Register repository and service

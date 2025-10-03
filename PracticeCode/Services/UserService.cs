@@ -6,7 +6,8 @@ namespace PracticeCode.Services
     public class UserService
     {
         public readonly UserRepository _repository;
-        public UserService(UserRepository repository) {
+        public UserService(UserRepository repository)
+        {
             _repository = repository;
         }
 
@@ -20,6 +21,11 @@ namespace PracticeCode.Services
             };
 
             _repository.Add(user);
+        }
+
+        public List<User> GetUsers()
+        {
+            return _repository.GetUsers();
         }
     }
 }
