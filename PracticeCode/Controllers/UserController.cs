@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Migrations.Operations;
 using PracticeCode.Models;
 using PracticeCode.Services;
 
@@ -25,6 +26,20 @@ namespace PracticeCode.Controllers
         {
             var data = _service.GetUsers();
             return Ok(data);
+        }
+
+        [HttpPut("{userId}")]
+        public IActionResult Update(string userId, [FromBody] UpdateUserDto dto)
+        {
+            if (dto == null || string.IsNullOrWhiteSpace(dto.Name) || string.IsNullOrWhiteSpace(dto.Email))
+
+                return BadRequest("Name and Email are required.");
+
+            var ok = _service.Update(userId, dto.Name, dto.Email);
+            if (!ok) return NotFound();
+
+            return NoContent();
+            
         }
     }
 }

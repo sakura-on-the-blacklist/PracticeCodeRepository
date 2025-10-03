@@ -22,5 +22,22 @@ namespace PracticeCode.Repository
         {
             return _context.Users.AsNoTracking().ToList();
         }
+
+        public User? GetById(string userId)
+        {
+            return _context.Users.Find(userId);
+        }
+
+        public bool Update(string userId, string name, string email)
+        {
+            var user = _context.Users.Find(userId);
+            if (user == null) return false;
+
+            user.Name = name;
+            user.Email = email;
+
+            _context.SaveChanges();
+            return true;
+        }
     }
 }

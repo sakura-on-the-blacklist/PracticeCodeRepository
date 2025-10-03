@@ -27,5 +27,12 @@ namespace PracticeCode.Services
         {
             return _repository.GetUsers();
         }
+
+        public User? GetById(string userId) => _repository.GetById(userId);
+        public bool Update(string userId, string name, string email)
+        {
+            return _repository.Update(userId, name, email);
+            //email format, maybe notify if same email exists already...?
+        }
     }
 }
