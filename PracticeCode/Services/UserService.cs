@@ -23,6 +23,19 @@ namespace PracticeCode.Services
             _repository.Add(user);
         }
 
+        public string Create(CreateUserDto dto)
+        {
+            var user = new User
+            {
+                UserId = Guid.NewGuid().ToString(),
+                Name = dto.Name,
+                Email = dto.Email
+            };
+
+            _repository.Add(user);
+            return user.UserId;
+        }
+
         public List<User> GetUsers()
         {
             return _repository.GetUsers();

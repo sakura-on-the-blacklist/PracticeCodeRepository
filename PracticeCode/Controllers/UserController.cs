@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Migrations.Operations;
+using Microsoft.Extensions.Configuration.UserSecrets;
 using PracticeCode.Models;
 using PracticeCode.Services;
 
@@ -14,11 +15,19 @@ namespace PracticeCode.Controllers
         {
             _service = service;
         }
-        [HttpPost]
+
+        [HttpPost("seed")]
         public IActionResult Add()
         {
             _service.Add();
             return Ok();
+        }
+
+        [HttpPost]
+        public IActionResult Create([FromBody] CreateUserDto dto)
+        {
+            var newId = _service.Create(dto);
+            return CreatedAtAction(nameof(GetById), new { userId = newId }, new { userId = newId, dto.Name, dto.Email });
         }
 
         [HttpGet]
@@ -26,6 +35,13 @@ namespace PracticeCode.Controllers
         {
             var data = _service.GetUsers();
             return Ok(data);
+        }
+
+        [HttpGet("{userId}")]
+        public IActionResult GetById(string userId)
+        {
+            var user = _service.GetById(userId);
+            return user is null ? NotFound() : Ok(user);
         }
 
         [HttpPut("{userId}")]
