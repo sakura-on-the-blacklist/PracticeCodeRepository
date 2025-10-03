@@ -39,5 +39,16 @@ namespace PracticeCode.Repository
             _context.SaveChanges();
             return true;
         }
+
+//use bool if we need to know either the certain user to edit or delete exists or not
+        public bool DeleteUser(string userId)
+        {
+            var user = _context.Users.Find(userId);
+            if (user == null) return false;
+
+            _context.Users.Remove(user);
+            _context.SaveChanges();
+            return true;
+        }
     }
 }

@@ -39,6 +39,16 @@ namespace PracticeCode.Controllers
             if (!ok) return NotFound();
 
             return NoContent();
+
+        }
+
+        [HttpDelete("{userId}")]
+
+        public IActionResult DeleteUser(string userId)
+        {
+            var ok = _service.DeleteUser(userId);
+            if (!ok) return NotFound();
+            return NoContent();
             
         }
     }

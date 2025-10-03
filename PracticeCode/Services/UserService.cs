@@ -34,5 +34,7 @@ namespace PracticeCode.Services
             return _repository.Update(userId, name, email);
             //email format, maybe notify if same email exists already...?
         }
+
+        public bool DeleteUser(string userId) => _repository.DeleteUser(userId);
     }
 }
