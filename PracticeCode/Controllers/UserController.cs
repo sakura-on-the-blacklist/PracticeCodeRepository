@@ -7,40 +7,70 @@ using PracticeCode.Services;
 namespace PracticeCode.Controllers
 {
     [ApiController]
-    [Route("[controller]")]
-    public class UserController : ControllerBase
+    [Route("[controller]")] 
+    public class UserController : ControllerBase //base class for API controllers (Ok, NotFound, BadRequest ...)
     {
         private readonly UserService _service;
-        public UserController(UserService service)
+        private readonly IConfiguration _config;
+        public UserController(UserService service, IConfiguration config)
         {
             _service = service;
+            _config = config;
         }
 
         [HttpPost("seed")]
-        public IActionResult Add()
+        public IActionResult Add() //IActionResult defines the return type (HTTP response)
         {
             _service.Add();
             return Ok();
         }
 
         [HttpPost]
-        public IActionResult Create([FromBody] CreateUserDto dto)
+        public IActionResult Create([FromBody] SignupDto dto) //accepts JSON body and tells the ASP.NET core to map it to dto
         {
             var newId = _service.Create(dto);
-            return CreatedAtAction(nameof(GetById), new { userId = newId }, new { userId = newId, dto.Name, dto.Email, dto.IsFemale, dto.Birthday });
+            if (!_service.Create(dto))
+                return Conflict("Email already exists!");
+
+            return Ok("Signup successful!");
         }
 
+        [HttpPost("login")]
+        public IActionResult Login([FromBody] LoginDto dto)
+        {
+            var user = _service.Login(dto);
+            if (user == null)
+                return Unauthorized("Invalid email or password.");
+
+            var token = _service.GenerateJwtToken(user, _config);
+
+            return Ok(new
+            {
+                message = "Login Sucessful!",
+                token,
+                user = new { user.UserId, user.Name, user.Email, user.Role }
+            });
+        }
+
+
         [HttpGet]
-        public IActionResult GetUsers()
+        public IActionResult GetUsers() 
         {
             var data = _service.GetUsers();
             return Ok(data);
         }
 
-        [HttpGet("{userId}")]
+        [HttpGet("by-id{userId}")]
         public IActionResult GetById(string userId)
         {
             var user = _service.GetById(userId);
+            return user is null ? NotFound() : Ok(user);
+        }
+
+        [HttpGet("by-email")]
+        public IActionResult GetByEmail(string Email)
+        {
+            var user = _service.GetByEmail(Email);
             return user is null ? NotFound() : Ok(user);
         }
 
@@ -52,7 +82,7 @@ namespace PracticeCode.Controllers
                 return BadRequest("Name and Email are required.");
 
             var ok = _service.Update(userId, dto.Name, dto.Email);
-            if (!ok) return NotFound();
+            if (!ok) return Conflict("Email already in use or user not found!");
 
             return NoContent();
 
@@ -83,5 +113,6 @@ namespace PracticeCode.Controllers
             var data = await _service.SortByAge(oldestFirst, ct);
             return Ok(data);
         }
+        
             }
 }

@@ -26,5 +26,6 @@ public partial class PracticeCodeDBContext : DbContext
         OnModelCreatingPartial(modelBuilder);
     }
 
+    
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }

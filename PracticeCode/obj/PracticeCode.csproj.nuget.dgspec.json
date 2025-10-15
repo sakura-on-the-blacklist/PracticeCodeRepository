@@ -1,37 +1,26 @@
 {
   "format": 1,
   "restore": {
-    "D:\\ASI\\PracticeCodev2\\PracticeCode\\PracticeCode\\PracticeCode.csproj": {}
+    "/Users/sakurakano/PracticeCodeRepository/PracticeCode/PracticeCode.csproj": {}
   },
   "projects": {
-    "D:\\ASI\\PracticeCodev2\\PracticeCode\\PracticeCode\\PracticeCode.csproj": {
+    "/Users/sakurakano/PracticeCodeRepository/PracticeCode/PracticeCode.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\ASI\\PracticeCodev2\\PracticeCode\\PracticeCode\\PracticeCode.csproj",
+        "projectUniqueName": "/Users/sakurakano/PracticeCodeRepository/PracticeCode/PracticeCode.csproj",
         "projectName": "PracticeCode",
-        "projectPath": "D:\\ASI\\PracticeCodev2\\PracticeCode\\PracticeCode\\PracticeCode.csproj",
-        "packagesPath": "C:\\Users\\Owner\\.nuget\\packages\\",
-        "outputPath": "D:\\ASI\\PracticeCodev2\\PracticeCode\\PracticeCode\\obj\\",
+        "projectPath": "/Users/sakurakano/PracticeCodeRepository/PracticeCode/PracticeCode.csproj",
+        "packagesPath": "/Users/sakurakano/.nuget/packages/",
+        "outputPath": "/Users/sakurakano/PracticeCodeRepository/PracticeCode/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Owner\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/Users/sakurakano/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "D:\\Acceptance\\packages\\goof\\goof.com\\1.0.3.6": {},
-          "D:\\Acceptance\\packages\\goof\\goof.efcore\\1.0.0": {},
-          "D:\\Acceptance\\packages\\goof\\goof.weblib\\1.0.1": {},
-          "https://api.nuget.org/v3/index.json": {},
-          "https://dev.goof.buzz/goof.nuget/nuget/": {}
+          "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
@@ -55,6 +44,14 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.0.3, )"
+            },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[8.0.10, )"
+            },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
               "version": "[8.0.20, )"
@@ -99,7 +96,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.305/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
